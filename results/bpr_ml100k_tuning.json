@@ -1,0 +1,521 @@
+{
+  "experiment": {
+    "name": "BPR hyperparameter tuning on MovieLens-100K",
+    "command": "python scripts/tune_bpr.py",
+    "dataset": "MovieLens-100K",
+    "outer_split": {
+      "test_ratio": 0.2,
+      "random_state": 42,
+      "stratified": true
+    },
+    "inner_val_split": {
+      "val_ratio_from_train": 0.15,
+      "random_state": 42,
+      "stratified": true
+    },
+    "evaluation": {
+      "k": 10,
+      "rating_threshold": 3.5
+    },
+    "model_random_state": 42,
+    "tuning_grid": {
+      "n_factors": [
+        32,
+        64
+      ],
+      "lr": [
+        0.015,
+        0.03
+      ],
+      "reg": [
+        0.002,
+        0.005
+      ],
+      "n_epochs": [
+        40,
+        60
+      ],
+      "batch_size": [
+        256,
+        512
+      ]
+    }
+  },
+  "validation_baseline": {
+    "model_name": "PopularityRecommender(count)",
+    "Precision@10": 0.0746,
+    "Recall@10": 0.1314,
+    "NDCG@10": 0.1121,
+    "MAP@10": 0.055,
+    "HitRate@10": 0.4983
+  },
+  "best_validation_trial": {
+    "trial": 30,
+    "n_factors": 64,
+    "lr": 0.03,
+    "reg": 0.005,
+    "n_epochs": 40,
+    "batch_size": 512,
+    "final_loss": 0.1463,
+    "val_NDCG@10": 0.1758,
+    "val_HitRate@10": 0.6507,
+    "val_Precision@10": 0.1108,
+    "fit_time_seconds": 29.584
+  },
+  "test_set_comparison": {
+    "Popularity(count)": {
+      "model_name": "PopularityRecommender(count)",
+      "fit_time_seconds": 0.007,
+      "Precision@10": 0.1321,
+      "Recall@10": 0.1315,
+      "NDCG@10": 0.1713,
+      "MAP@10": 0.0867,
+      "HitRate@10": 0.6438
+    },
+    "MatrixFactorization_SGD(factors=20, epochs=15)": {
+      "model_name": "MatrixFactorization(factors=20, reg=0.02)",
+      "fit_time_seconds": 86.359,
+      "Precision@10": 0.0536,
+      "Recall@10": 0.0392,
+      "NDCG@10": 0.0592,
+      "MAP@10": 0.0243,
+      "HitRate@10": 0.3273
+    },
+    "BPR_Default(factors=64, lr=0.03, reg=0.005, epochs=40, batch_size=256)": {
+      "model_name": "BPR(factors=64, reg=0.005)",
+      "fit_time_seconds": 36.335,
+      "Precision@10": 0.2281,
+      "Recall@10": 0.2389,
+      "NDCG@10": 0.302,
+      "MAP@10": 0.1819,
+      "HitRate@10": 0.794
+    },
+    "BPR_BestVal": {
+      "model_name": "BPR(factors=64, reg=0.005)",
+      "fit_time_seconds": 40.062,
+      "Precision@10": 0.2283,
+      "Recall@10": 0.2391,
+      "NDCG@10": 0.302,
+      "MAP@10": 0.1819,
+      "HitRate@10": 0.7951
+    }
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "n_factors": 32,
+      "lr": 0.015,
+      "reg": 0.002,
+      "n_epochs": 40,
+      "batch_size": 256,
+      "final_loss": 0.2278,
+      "val_NDCG@10": 0.1613,
+      "val_HitRate@10": 0.6018,
+      "val_Precision@10": 0.1032,
+      "fit_time_seconds": 19.539
+    },
+    {
+      "trial": 2,
+      "n_factors": 32,
+      "lr": 0.015,
+      "reg": 0.002,
+      "n_epochs": 40,
+      "batch_size": 512,
+      "final_loss": 0.2278,
+      "val_NDCG@10": 0.1614,
+      "val_HitRate@10": 0.6029,
+      "val_Precision@10": 0.1033,
+      "fit_time_seconds": 16.382
+    },
+    {
+      "trial": 3,
+      "n_factors": 32,
+      "lr": 0.015,
+      "reg": 0.002,
+      "n_epochs": 60,
+      "batch_size": 256,
+      "final_loss": 0.1784,
+      "val_NDCG@10": 0.1702,
+      "val_HitRate@10": 0.6307,
+      "val_Precision@10": 0.1073,
+      "fit_time_seconds": 27.104
+    },
+    {
+      "trial": 4,
+      "n_factors": 32,
+      "lr": 0.015,
+      "reg": 0.002,
+      "n_epochs": 60,
+      "batch_size": 512,
+      "final_loss": 0.1784,
+      "val_NDCG@10": 0.1702,
+      "val_HitRate@10": 0.6307,
+      "val_Precision@10": 0.1075,
+      "fit_time_seconds": 24.859
+    },
+    {
+      "trial": 5,
+      "n_factors": 32,
+      "lr": 0.015,
+      "reg": 0.005,
+      "n_epochs": 40,
+      "batch_size": 256,
+      "final_loss": 0.2346,
+      "val_NDCG@10": 0.1596,
+      "val_HitRate@10": 0.5996,
+      "val_Precision@10": 0.1021,
+      "fit_time_seconds": 19.973
+    },
+    {
+      "trial": 6,
+      "n_factors": 32,
+      "lr": 0.015,
+      "reg": 0.005,
+      "n_epochs": 40,
+      "batch_size": 512,
+      "final_loss": 0.2346,
+      "val_NDCG@10": 0.1597,
+      "val_HitRate@10": 0.5996,
+      "val_Precision@10": 0.1022,
+      "fit_time_seconds": 15.995
+    },
+    {
+      "trial": 7,
+      "n_factors": 32,
+      "lr": 0.015,
+      "reg": 0.005,
+      "n_epochs": 60,
+      "batch_size": 256,
+      "final_loss": 0.1897,
+      "val_NDCG@10": 0.1693,
+      "val_HitRate@10": 0.624,
+      "val_Precision@10": 0.1078,
+      "fit_time_seconds": 38.948
+    },
+    {
+      "trial": 8,
+      "n_factors": 32,
+      "lr": 0.015,
+      "reg": 0.005,
+      "n_epochs": 60,
+      "batch_size": 512,
+      "final_loss": 0.1897,
+      "val_NDCG@10": 0.1694,
+      "val_HitRate@10": 0.6251,
+      "val_Precision@10": 0.108,
+      "fit_time_seconds": 27.127
+    },
+    {
+      "trial": 9,
+      "n_factors": 32,
+      "lr": 0.03,
+      "reg": 0.002,
+      "n_epochs": 40,
+      "batch_size": 256,
+      "final_loss": 0.1491,
+      "val_NDCG@10": 0.1692,
+      "val_HitRate@10": 0.6307,
+      "val_Precision@10": 0.1071,
+      "fit_time_seconds": 20.44
+    },
+    {
+      "trial": 10,
+      "n_factors": 32,
+      "lr": 0.03,
+      "reg": 0.002,
+      "n_epochs": 40,
+      "batch_size": 512,
+      "final_loss": 0.1491,
+      "val_NDCG@10": 0.1687,
+      "val_HitRate@10": 0.6329,
+      "val_Precision@10": 0.107,
+      "fit_time_seconds": 19.726
+    },
+    {
+      "trial": 11,
+      "n_factors": 32,
+      "lr": 0.03,
+      "reg": 0.002,
+      "n_epochs": 60,
+      "batch_size": 256,
+      "final_loss": 0.1085,
+      "val_NDCG@10": 0.1666,
+      "val_HitRate@10": 0.6318,
+      "val_Precision@10": 0.105,
+      "fit_time_seconds": 38.394
+    },
+    {
+      "trial": 12,
+      "n_factors": 32,
+      "lr": 0.03,
+      "reg": 0.002,
+      "n_epochs": 60,
+      "batch_size": 512,
+      "final_loss": 0.1085,
+      "val_NDCG@10": 0.1664,
+      "val_HitRate@10": 0.6307,
+      "val_Precision@10": 0.1047,
+      "fit_time_seconds": 26.804
+    },
+    {
+      "trial": 13,
+      "n_factors": 32,
+      "lr": 0.03,
+      "reg": 0.005,
+      "n_epochs": 40,
+      "batch_size": 256,
+      "final_loss": 0.1638,
+      "val_NDCG@10": 0.1696,
+      "val_HitRate@10": 0.6263,
+      "val_Precision@10": 0.1095,
+      "fit_time_seconds": 17.412
+    },
+    {
+      "trial": 14,
+      "n_factors": 32,
+      "lr": 0.03,
+      "reg": 0.005,
+      "n_epochs": 40,
+      "batch_size": 512,
+      "final_loss": 0.1638,
+      "val_NDCG@10": 0.1691,
+      "val_HitRate@10": 0.6251,
+      "val_Precision@10": 0.1092,
+      "fit_time_seconds": 16.045
+    },
+    {
+      "trial": 15,
+      "n_factors": 32,
+      "lr": 0.03,
+      "reg": 0.005,
+      "n_epochs": 60,
+      "batch_size": 256,
+      "final_loss": 0.1226,
+      "val_NDCG@10": 0.1705,
+      "val_HitRate@10": 0.6407,
+      "val_Precision@10": 0.1075,
+      "fit_time_seconds": 26.537
+    },
+    {
+      "trial": 16,
+      "n_factors": 32,
+      "lr": 0.03,
+      "reg": 0.005,
+      "n_epochs": 60,
+      "batch_size": 512,
+      "final_loss": 0.1225,
+      "val_NDCG@10": 0.171,
+      "val_HitRate@10": 0.6429,
+      "val_Precision@10": 0.1075,
+      "fit_time_seconds": 24.133
+    },
+    {
+      "trial": 17,
+      "n_factors": 64,
+      "lr": 0.015,
+      "reg": 0.002,
+      "n_epochs": 40,
+      "batch_size": 256,
+      "final_loss": 0.2178,
+      "val_NDCG@10": 0.1627,
+      "val_HitRate@10": 0.6107,
+      "val_Precision@10": 0.1041,
+      "fit_time_seconds": 29.593
+    },
+    {
+      "trial": 18,
+      "n_factors": 64,
+      "lr": 0.015,
+      "reg": 0.002,
+      "n_epochs": 40,
+      "batch_size": 512,
+      "final_loss": 0.2178,
+      "val_NDCG@10": 0.1627,
+      "val_HitRate@10": 0.6107,
+      "val_Precision@10": 0.104,
+      "fit_time_seconds": 31.023
+    },
+    {
+      "trial": 19,
+      "n_factors": 64,
+      "lr": 0.015,
+      "reg": 0.002,
+      "n_epochs": 60,
+      "batch_size": 256,
+      "final_loss": 0.1655,
+      "val_NDCG@10": 0.1709,
+      "val_HitRate@10": 0.6296,
+      "val_Precision@10": 0.1093,
+      "fit_time_seconds": 46.765
+    },
+    {
+      "trial": 20,
+      "n_factors": 64,
+      "lr": 0.015,
+      "reg": 0.002,
+      "n_epochs": 60,
+      "batch_size": 512,
+      "final_loss": 0.1655,
+      "val_NDCG@10": 0.1711,
+      "val_HitRate@10": 0.6296,
+      "val_Precision@10": 0.1096,
+      "fit_time_seconds": 49.521
+    },
+    {
+      "trial": 21,
+      "n_factors": 64,
+      "lr": 0.015,
+      "reg": 0.005,
+      "n_epochs": 40,
+      "batch_size": 256,
+      "final_loss": 0.2262,
+      "val_NDCG@10": 0.1614,
+      "val_HitRate@10": 0.6018,
+      "val_Precision@10": 0.1036,
+      "fit_time_seconds": 33.341
+    },
+    {
+      "trial": 22,
+      "n_factors": 64,
+      "lr": 0.015,
+      "reg": 0.005,
+      "n_epochs": 40,
+      "batch_size": 512,
+      "final_loss": 0.2262,
+      "val_NDCG@10": 0.1611,
+      "val_HitRate@10": 0.6018,
+      "val_Precision@10": 0.1034,
+      "fit_time_seconds": 29.205
+    },
+    {
+      "trial": 23,
+      "n_factors": 64,
+      "lr": 0.015,
+      "reg": 0.005,
+      "n_epochs": 60,
+      "batch_size": 256,
+      "final_loss": 0.1801,
+      "val_NDCG@10": 0.1718,
+      "val_HitRate@10": 0.6251,
+      "val_Precision@10": 0.1101,
+      "fit_time_seconds": 45.203
+    },
+    {
+      "trial": 24,
+      "n_factors": 64,
+      "lr": 0.015,
+      "reg": 0.005,
+      "n_epochs": 60,
+      "batch_size": 512,
+      "final_loss": 0.1801,
+      "val_NDCG@10": 0.1718,
+      "val_HitRate@10": 0.6251,
+      "val_Precision@10": 0.1101,
+      "fit_time_seconds": 45.423
+    },
+    {
+      "trial": 25,
+      "n_factors": 64,
+      "lr": 0.03,
+      "reg": 0.002,
+      "n_epochs": 40,
+      "batch_size": 256,
+      "final_loss": 0.1279,
+      "val_NDCG@10": 0.1738,
+      "val_HitRate@10": 0.6374,
+      "val_Precision@10": 0.1096,
+      "fit_time_seconds": 29.086
+    },
+    {
+      "trial": 26,
+      "n_factors": 64,
+      "lr": 0.03,
+      "reg": 0.002,
+      "n_epochs": 40,
+      "batch_size": 512,
+      "final_loss": 0.1279,
+      "val_NDCG@10": 0.1737,
+      "val_HitRate@10": 0.6363,
+      "val_Precision@10": 0.1093,
+      "fit_time_seconds": 27.907
+    },
+    {
+      "trial": 27,
+      "n_factors": 64,
+      "lr": 0.03,
+      "reg": 0.002,
+      "n_epochs": 60,
+      "batch_size": 256,
+      "final_loss": 0.0811,
+      "val_NDCG@10": 0.1679,
+      "val_HitRate@10": 0.624,
+      "val_Precision@10": 0.1042,
+      "fit_time_seconds": 46.064
+    },
+    {
+      "trial": 28,
+      "n_factors": 64,
+      "lr": 0.03,
+      "reg": 0.002,
+      "n_epochs": 60,
+      "batch_size": 512,
+      "final_loss": 0.0811,
+      "val_NDCG@10": 0.1676,
+      "val_HitRate@10": 0.6229,
+      "val_Precision@10": 0.104,
+      "fit_time_seconds": 44.033
+    },
+    {
+      "trial": 29,
+      "n_factors": 64,
+      "lr": 0.03,
+      "reg": 0.005,
+      "n_epochs": 40,
+      "batch_size": 256,
+      "final_loss": 0.1463,
+      "val_NDCG@10": 0.1755,
+      "val_HitRate@10": 0.6496,
+      "val_Precision@10": 0.1107,
+      "fit_time_seconds": 29.685
+    },
+    {
+      "trial": 30,
+      "n_factors": 64,
+      "lr": 0.03,
+      "reg": 0.005,
+      "n_epochs": 40,
+      "batch_size": 512,
+      "final_loss": 0.1463,
+      "val_NDCG@10": 0.1758,
+      "val_HitRate@10": 0.6507,
+      "val_Precision@10": 0.1108,
+      "fit_time_seconds": 29.584
+    },
+    {
+      "trial": 31,
+      "n_factors": 64,
+      "lr": 0.03,
+      "reg": 0.005,
+      "n_epochs": 60,
+      "batch_size": 256,
+      "final_loss": 0.1013,
+      "val_NDCG@10": 0.1699,
+      "val_HitRate@10": 0.6329,
+      "val_Precision@10": 0.1063,
+      "fit_time_seconds": 46.804
+    },
+    {
+      "trial": 32,
+      "n_factors": 64,
+      "lr": 0.03,
+      "reg": 0.005,
+      "n_epochs": 60,
+      "batch_size": 512,
+      "final_loss": 0.1013,
+      "val_NDCG@10": 0.1699,
+      "val_HitRate@10": 0.6307,
+      "val_Precision@10": 0.1065,
+      "fit_time_seconds": 48.046
+    }
+  ]
+}
