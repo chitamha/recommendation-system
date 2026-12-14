@@ -1,4 +1,4 @@
-# DeepSick — OOP Recommendation System
+OOP Recommendation System
 
 Hệ thống gợi ý phim xây dựng từ đầu (from scratch) bằng Python theo kiến trúc hướng đối tượng 4 tầng trên tập dữ liệu **MovieLens-100K** (943 người dùng, 1,682 bộ phim, 100,000 lượt đánh giá).
 
